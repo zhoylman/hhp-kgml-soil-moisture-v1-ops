@@ -10,7 +10,8 @@
 # Outputs
 inference-outputs/
 .staging-*/
-logs/            # runtime logs (some >100MB — over GitHub's limit; research-host-only)
+# runtime logs (some >100MB — over GitHub's limit; research-host-only)
+logs/
 
 # Python
 __pycache__/
