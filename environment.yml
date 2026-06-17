@@ -41,3 +41,10 @@ dependencies:
   # NOTE: r-lmomco removed — unused by ops code (verified: no R reference; SMI uses
   # MASS::fitdistr + base dbeta) AND uninstallable on linux-aarch64 (its r-lmoments
   # dep only ships an ancient r-base 3.5.1 build). Re-add ONLY if a sourced helper needs it.
+  # The R scripts call library(tidyverse) (the umbrella meta-pkg — needs r-tidyverse,
+  # not just its components above) and raster::brick(); these had drifted out of the
+  # curated list and blocked the GB10/DGX bring-up. ggplot2 comes via tidyverse but
+  # pinned explicit for clarity. (conda-forge/aarch64; keeps R scripts byte-identical.)
+  - r-tidyverse         # library(tidyverse) in 2_1/2_2/3_1/3_2
+  - r-ggplot2           # plotting (also pulled by tidyverse)
+  - r-raster            # raster::brick() time-stamp extraction in R/2_1
