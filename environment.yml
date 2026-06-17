@@ -1,0 +1,43 @@
+# Conda env recipe for HHP KGML soil-moisture ops. Includes Python (for raster
+# inference) and R (for forcing build, stitching, ensemble, and the SMI
+# percentile finalize), plus cdo for GridMET NetCDF merge.
+#
+# Channels are limited to conda-forge so this resolves on linux-aarch64
+# (Dell Pro Max GB10 / Grace Blackwell). The `pytorch` channel is x86_64-only
+# and would fail on ARM64; conda-forge ships pytorch with CUDA for both archs.
+#
+# Bring up:
+#   conda env create -f environment.yml
+#   conda activate hhp-kgml-sm-ops
+name: hhp-kgml-sm-ops
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pytorch>=2.0
+  - numpy>=1.24
+  - pandas>=2.0
+  - rasterio>=1.3       # tile-based raster I/O in py/raster_inference.py
+  - tqdm>=4.65
+  - cdo>=2.2            # NetCDF merge for R/2_1-get-gridmet.R
+  - r-base>=4.3
+  - r-terra             # raster stacks, lapp blend, ensemble app
+  - r-sf
+  - r-ncdf4             # SPoRT / GridMET NetCDF reads
+  - r-arrow
+  - r-dplyr
+  - r-tidyr
+  - r-readr
+  - r-glue
+  - r-purrr
+  - r-stringr
+  - r-lubridate
+  - r-jsonlite
+  - r-data.table
+  - r-furrr             # parallel ensemble + forcing build
+  - r-future
+  - r-tictoc
+  - r-mass              # MASS::fitdistr for the Beta-fit SMI percentile (the only fitter the ops path uses)
+  # NOTE: r-lmomco removed — unused by ops code (verified: no R reference; SMI uses
+  # MASS::fitdistr + base dbeta) AND uninstallable on linux-aarch64 (its r-lmoments
+  # dep only ships an ancient r-base 3.5.1 build). Re-add ONLY if a sourced helper needs it.

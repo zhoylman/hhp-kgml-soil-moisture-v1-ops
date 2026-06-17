@@ -1,0 +1,33 @@
+# Data — never commit
+*.pt
+*.parquet
+*.csv
+*.geojson
+*.gpkg
+*.tif
+*.nc
+
+# Outputs
+inference-outputs/
+.staging-*/
+logs/            # runtime logs (some >100MB — over GitHub's limit; research-host-only)
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Env — ignore the real config and all host-specific variants, but KEEP the
+# committed templates (.env.example generic, .env.dgx GB10/DGX-tuned).
+.env
+.env.*
+!.env.example
+!.env.dgx
+
+# OS
+.DS_Store
