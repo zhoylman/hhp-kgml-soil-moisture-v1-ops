@@ -32,3 +32,6 @@ __pycache__/
 
 # OS
 .DS_Store
+
+# Claude Code session dir (per-machine; not part of the repo)
+.claude/
